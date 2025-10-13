@@ -1,108 +1,278 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bootstrap Blog Template</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
+<html lang="en" class="h-full scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kids Reading Book</title>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#">MyBlog</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navmenu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-        </ul>
-      </div>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['Fredoka', 'system-ui', 'sans-serif'],
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              primary: {
+                50: '#fff1f7',
+                100: '#ffe4f0',
+                200: '#ffc8e0',
+                300: '#ffa1c9',
+                400: '#ff7ab2',
+                500: '#ff58a1',
+                600: '#f63e8e',
+                700: '#d12f77',
+                800: '#a3255d',
+                900: '#7f1f4a',
+              },
+              secondary: '#5D5FEF',
+              sunshine: '#FFD166',
+              ocean: '#2ED3B7',
+              grape: '#7C5CFC',
+            },
+            dropShadow: {
+              glow: '0 10px 25px rgba(93,95,239,0.35)',
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root { color-scheme: light; }
+      html, body { height: 100%; }
+      body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+      .font-display { font-family: Fredoka, system-ui, sans-serif; }
+    </style>
+  </head>
+  <body class="min-h-full bg-white text-slate-800 antialiased">
+    <!-- Decorative background -->
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-primary-200 blur-3xl opacity-60"></div>
+      <div class="absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-secondary/20 blur-3xl"></div>
+      <svg class="absolute top-0 left-1/2 -translate-x-1/2" width="1440" height="220" viewBox="0 0 1440 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 120C120 160 360 200 720 200C1080 200 1320 160 1440 120V0H0V120Z" fill="#FFF4FB"/>
+      </svg>
     </div>
-  </nav>
 
-  <!-- Main Content -->
-  <div class="container my-5">
-    <div class="row">
-      
-      <!-- Blog Posts -->
-      <div class="col-lg-8">
-        <h2 class="mb-4">Featured Posts</h2>
-
-        <!-- Post 1 -->
-        <div class="card mb-4 shadow-sm">
-          <img src="https://via.placeholder.com/800x300" class="card-img-top" alt="Post 1">
-          <div class="card-body">
-            <h4 class="card-title">How to Start a Blog</h4>
-            <p class="card-text">Learn the step-by-step process to start your own blog and share your ideas with the world.</p>
-            <a href="#" class="btn btn-primary">Read More</a>
-          </div>
-          <div class="card-footer text-muted">
-            Posted on Sep 15, 2025 by Admin
-          </div>
-        </div>
-
-        <!-- Post 2 -->
-        <div class="card mb-4 shadow-sm">
-          <img src="https://via.placeholder.com/800x300" class="card-img-top" alt="Post 2">
-          <div class="card-body">
-            <h4 class="card-title">Top 10 Blogging Tips</h4>
-            <p class="card-text">Discover the best tips and tricks to make your blog successful and engaging.</p>
-            <a href="#" class="btn btn-primary">Read More</a>
-          </div>
-          <div class="card-footer text-muted">
-            Posted on Sep 10, 2025 by Jane Doe
-          </div>
-        </div>
-
-        <!-- Pagination -->
-        <nav aria-label="Page navigation example">
-          <ul class="pagination justify-content-center">
-            <li class="page-item disabled"><a class="page-link">Previous</a></li>
-            <li class="page-item active"><a class="page-link" href="#">1</a></li>
-            <li class="page-item"><a class="page-link" href="#">2</a></li>
-            <li class="page-item"><a class="page-link" href="#">3</a></li>
-            <li class="page-item"><a class="page-link" href="#">Next</a></li>
-          </ul>
+    <!-- Header -->
+    <header class="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 border-b border-slate-100">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-2">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-400 to-secondary text-white drop-shadow-glow">📚</span>
+          <span class="font-display text-xl font-semibold tracking-wide text-slate-900">Kids Reading Book</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700">
+          <a href="#books" class="hover:text-secondary">Books</a>
+          <a href="#features" class="hover:text-secondary">Features</a>
+          <a href="#pricing" class="hover:text-secondary">Pricing</a>
+          <a href="#contact" class="hover:text-secondary">Contact</a>
         </nav>
-      </div>
-
-      <!-- Sidebar -->
-      <div class="col-lg-4">
-        <div class="p-4 mb-4 bg-light rounded shadow-sm">
-          <h4 class="fw-bold">Categories</h4>
-          <ul class="list-unstyled mb-0">
-            <li><a href="#" class="text-decoration-none">Technology</a></li>
-            <li><a href="#" class="text-decoration-none">Lifestyle</a></li>
-            <li><a href="#" class="text-decoration-none">Business</a></li>
-            <li><a href="#" class="text-decoration-none">Travel</a></li>
-          </ul>
-        </div>
-
-        <div class="p-4 bg-light rounded shadow-sm">
-          <h4 class="fw-bold">Latest Posts</h4>
-          <ul class="list-unstyled">
-            <li><a href="#" class="text-decoration-none">5 Best Travel Destinations</a></li>
-            <li><a href="#" class="text-decoration-none">Improve Your Writing Skills</a></li>
-            <li><a href="#" class="text-decoration-none">Why Blogging is Important</a></li>
-            <li><a href="#" class="text-decoration-none">Top Tools for Bloggers</a></li>
-          </ul>
+        <div class="flex items-center gap-3">
+          <a href="#" class="hidden sm:inline-flex items-center rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Log in</a>
+          <a href="#get-started" class="inline-flex items-center rounded-xl bg-secondary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-secondary">Get Started</a>
         </div>
       </div>
-    </div>
-  </div>
+    </header>
 
-  <!-- Footer -->
-  <footer class="bg-dark text-white text-center py-3">
-    <p class="mb-0">© 2025 MyBlog. All Rights Reserved.</p>
-  </footer>
+    <!-- Hero -->
+    <section class="relative">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center py-14 lg:py-20">
+          <div>
+            <span class="inline-flex items-center gap-2 rounded-full bg-primary-50 px-3 py-1 text-primary-700 text-xs font-semibold ring-1 ring-primary-200">
+              <span class="text-base">✨</span> Fun learning for ages 3–8
+            </span>
+            <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-slate-900">
+              Read, Learn, and Smile with
+              <span class="bg-gradient-to-br from-secondary to-primary-500 bg-clip-text text-transparent"> Kids Reading Book</span>
+            </h1>
+            <p class="mt-5 max-w-xl text-base sm:text-lg text-slate-600">
+              Interactive stories, read‑aloud narration, and colorful illustrations that spark curiosity and build strong reading habits.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+              <a href="#books" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-br from-secondary to-grape px-6 py-3 text-white font-semibold shadow-lg shadow-indigo-200 hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-secondary">
+                Browse Books
+              </a>
+              <a href="#features" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 hover:bg-slate-50">
+                See Features
+              </a>
+            </div>
+            <div class="mt-8 flex items-center gap-6 text-sm text-slate-600">
+              <div class="flex -space-x-2">
+                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=80&auto=format&fit=crop" alt="Parent 1" />
+                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=80&auto=format&fit=crop" alt="Parent 2" />
+                <img class="inline-block h-8 w-8 rounded-full ring-2 ring-white" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=80&auto=format&fit=crop" alt="Parent 3" />
+              </div>
+              <p><span class="font-semibold text-slate-900">2,500+</span> happy young readers</p>
+            </div>
+          </div>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+          <div class="relative">
+            <div class="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-primary-100 to-sunshine blur-2xl opacity-70"></div>
+            <div class="relative rounded-3xl border border-slate-100 bg-white p-3 shadow-xl">
+              <img class="h-[420px] w-full rounded-2xl object-cover" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?q=80&w=1600&auto=format&fit=crop" alt="Kids reading a colorful book" />
+              <div class="pointer-events-none absolute -top-3 -right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-sunshine shadow-md">⭐</div>
+              <div class="pointer-events-none absolute -bottom-3 -left-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ocean text-white shadow-md">🎈</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-14 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Made for little learners</h2>
+          <p class="mt-3 text-slate-600">Thoughtfully designed features that make reading joyful and engaging.</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card 1 -->
+          <div class="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div class="absolute -top-10 -right-10 h-24 w-24 rounded-full bg-primary-100"></div>
+            <div class="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-400 to-secondary text-white">🎧</div>
+            <h3 class="mt-4 font-display text-xl font-semibold text-slate-900">Read‑aloud narration</h3>
+            <p class="mt-2 text-slate-600">Professional voiceovers help children follow along and learn pronunciation.</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div class="absolute -top-10 -right-10 h-24 w-24 rounded-full bg-sunshine/60"></div>
+            <div class="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-ocean to-secondary text-white">🧩</div>
+            <h3 class="mt-4 font-display text-xl font-semibold text-slate-900">Interactive stories</h3>
+            <p class="mt-2 text-slate-600">Tap to reveal surprises, sound effects, and vocabulary highlights.</p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="relative overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div class="absolute -top-10 -right-10 h-24 w-24 rounded-full bg-secondary/20"></div>
+            <div class="relative inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-grape to-secondary text-white">🎨</div>
+            <h3 class="mt-4 font-display text-xl font-semibold text-slate-900">Colorful illustrations</h3>
+            <p class="mt-2 text-slate-600">Bright visuals capture attention and make every page a delight.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Books Grid -->
+    <section id="books" class="py-14 sm:py-16 lg:py-20 bg-slate-50">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900">Popular books</h2>
+            <p class="mt-2 text-slate-600">Hand‑picked stories kids ask to read again.</p>
+          </div>
+          <a href="#" class="inline-flex items-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">View all</a>
+        </div>
+
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Book card template repeated -->
+          <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md">
+            <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?q=80&w=1600&auto=format&fit=crop" alt="Rainbow Adventure" />
+            <div class="p-5">
+              <h3 class="font-display text-lg font-semibold text-slate-900 group-hover:text-secondary">The Rainbow Adventure</h3>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-600">⭐ ⭐ ⭐ ⭐ ⭐ <span class="ml-1">4.9</span></div>
+              <p class="mt-2 text-sm text-slate-600">A colorful journey through kindness and friendship.</p>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md">
+            <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1600&auto=format&fit=crop" alt="Space Explorers" />
+            <div class="p-5">
+              <h3 class="font-display text-lg font-semibold text-slate-900 group-hover:text-secondary">Space Explorers</h3>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-600">⭐ ⭐ ⭐ ⭐ <span class="ml-1">4.7</span></div>
+              <p class="mt-2 text-sm text-slate-600">Blast off to learn planets, stars, and rockets.</p>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md">
+            <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1484807352052-23338990c6c6?q=80&w=1600&auto=format&fit=crop" alt="Jungle Friends" />
+            <div class="p-5">
+              <h3 class="font-display text-lg font-semibold text-slate-900 group-hover:text-secondary">Jungle Friends</h3>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-600">⭐ ⭐ ⭐ ⭐ ⭐ <span class="ml-1">5.0</span></div>
+              <p class="mt-2 text-sm text-slate-600">Meet friendly animals and learn their sounds.</p>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md">
+            <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1471107340929-a87cd0f5b5f3?q=80&w=1600&auto=format&fit=crop" alt="Undersea Wonders" />
+            <div class="p-5">
+              <h3 class="font-display text-lg font-semibold text-slate-900 group-hover:text-secondary">Undersea Wonders</h3>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-600">⭐ ⭐ ⭐ ⭐ <span class="ml-1">4.6</span></div>
+              <p class="mt-2 text-sm text-slate-600">Dive deep to discover whales, corals, and shells.</p>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md">
+            <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=1600&auto=format&fit=crop" alt="Cozy Bedtime" />
+            <div class="p-5">
+              <h3 class="font-display text-lg font-semibold text-slate-900 group-hover:text-secondary">Cozy Bedtime</h3>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-600">⭐ ⭐ ⭐ ⭐ ⭐ <span class="ml-1">5.0</span></div>
+              <p class="mt-2 text-sm text-slate-600">Gentle stories to wind down and sleep tight.</p>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition hover:shadow-md">
+            <img class="h-56 w-full object-cover" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1600&auto=format&fit=crop" alt="Dinosaur Day" />
+            <div class="p-5">
+              <h3 class="font-display text-lg font-semibold text-slate-900 group-hover:text-secondary">Dinosaur Day</h3>
+              <div class="mt-1 flex items-center gap-2 text-sm text-slate-600">⭐ ⭐ ⭐ ⭐ <span class="ml-1">4.5</span></div>
+              <p class="mt-2 text-sm text-slate-600">Stomp through time and meet dino friends.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="get-started" class="py-14 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary via-grape to-primary-500 p-8 sm:p-12 text-white shadow-xl">
+          <div class="absolute -top-10 -left-10 h-48 w-48 rounded-full bg-white/10 blur-2xl"></div>
+          <div class="relative grid items-center gap-8 md:grid-cols-3">
+            <div class="md:col-span-2">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold">Start your reading journey today</h3>
+              <p class="mt-2 text-white/90">Create a profile, choose a reading level, and unlock a world of stories.</p>
+            </div>
+            <div class="md:text-right">
+              <a href="#" class="inline-flex items-center justify-center rounded-xl bg-white px-6 py-3 font-semibold text-secondary shadow-sm hover:bg-slate-50">Create free account</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="border-t border-slate-100 bg-white">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <a href="#" class="inline-flex items-center gap-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-400 to-secondary text-white">📚</span>
+            <span class="font-display text-lg font-semibold text-slate-900">Kids Reading Book</span>
+          </a>
+          <ul class="flex items-center gap-6 text-sm text-slate-600">
+            <li><a href="#features" class="hover:text-secondary">Features</a></li>
+            <li><a href="#books" class="hover:text-secondary">Books</a></li>
+            <li><a href="#" class="hover:text-secondary">Privacy</a></li>
+            <li><a href="#" class="hover:text-secondary">Terms</a></li>
+          </ul>
+        </div>
+        <p class="mt-6 text-center text-sm text-slate-500">© <span id="year"></span> Kids Reading Book. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+  </html>
